@@ -1,0 +1,199 @@
+
+:root {
+  --marine: #20314A; --orange: #E4501E; --sarcelle: #2A7F86;
+  --sable: #F7F5F1; --gris: #D9D4CA;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--sable); color: var(--marine);
+  font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  overflow-x: hidden;
+}
+.page { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.9rem); margin: 0 0 .4rem; }
+h2 { font-size: clamp(1.3rem, 1.1rem + 1vw, 1.7rem); margin: 3rem 0 .6rem; }
+h3 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
+a { color: var(--sarcelle); }
+a:hover { color: var(--orange); }
+p { max-width: 42rem; }
+
+/* L'en-tête de site : discret, il nomme et il situe. */
+.barre {
+  border-bottom: 2px solid var(--marine); margin-bottom: 2.5rem;
+  background: #fff;
+}
+.barre .page { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem;
+  align-items: baseline; padding-top: .9rem; padding-bottom: .9rem; }
+.barre strong { font-family: var(--serif); font-size: 1.15rem; }
+.barre nav { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: .9rem; }
+.barre a { text-decoration: none; }
+
+.avertissement {
+  background: var(--orange); color: #fff; font-size: .85rem;
+  font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+}
+.avertissement .page { padding-top: .5rem; padding-bottom: .5rem; }
+
+/* Le fil : où l'on est, et comment remonter. Les séparateurs sont posés en
+   CSS plutôt qu'en texte — ils décorent, ils ne se lisent pas à voix haute. */
+.fil { background: #fff; border-bottom: 1px solid var(--gris);
+  margin: -2.5rem 0 2.5rem; font-size: .85rem; }
+.fil .page { padding-top: .55rem; padding-bottom: .55rem; }
+.fil a, .fil span { color: #6a7589; text-decoration: none; }
+.fil a:hover { color: var(--orange); text-decoration: underline; }
+.fil a + a::before, .fil a + span::before {
+  content: "›"; color: var(--gris); margin: 0 .5rem 0 .35rem; }
+.fil span { color: var(--marine); font-weight: 600; }
+
+.retour { margin-top: 2.5rem; font-size: .9rem; }
+.retour a { text-decoration: none; }
+.retour a::before { content: "← "; }
+
+.chapo { font-size: 1.1rem; max-width: 44rem; }
+.compte { color: var(--sarcelle); font-weight: 400; }
+
+/* La grille intégrale : une tuile par entreprise, logo, nom et trois
+   étiquettes. Cinq colonnes au large, une au téléphone, sans qu'une seule
+   ligne ne dépasse l'écran. La case du logo garde une hauteur fixe : sans
+   elle, les neuf fiches sans logo feraient une grille en dents de scie. */
+.grille { display: grid; gap: .6rem; margin: 1.5rem 0 0;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
+.tuile {
+  display: flex; flex-direction: column; gap: .55rem;
+  background: #fff; border: 1px solid var(--gris); border-radius: 6px;
+  padding: .85rem; text-decoration: none; color: var(--marine);
+}
+.tuile:hover { border-color: var(--orange); }
+/* 4,5 rem et non 3,1 : 87 % des logos sont carrés ou plus hauts que larges
+   (médiane de ratio 1,00, mesurée le 20 décembre 2026). Une case basse les
+   rend minuscules dans une tuile large. */
+.tuile .logo {
+  height: 4.5rem; display: flex; align-items: center;
+  justify-content: flex-start;
+}
+.tuile .logo img { max-height: 4.5rem; max-width: 100%;
+  object-fit: contain; object-position: left center; }
+/* Logo publié en version inversée, blanc ou très clair : sur fond blanc il
+   ne se voit pas. La case prend alors le marine, comme la tuile de planche
+   (décision d'Alex, 21 décembre 2026). Le fond ne couvre que la case du
+   logo : le nom et les étiquettes gardent leur lisibilité habituelle. */
+.tuile .logo.clair { background: var(--marine); border-radius: 4px;
+  padding: .35rem .5rem; margin: -.35rem -.5rem .35rem; }
+.tuile .marque { font-family: var(--serif); font-size: 1.1rem;
+  font-weight: 600; line-height: 1.15; }
+.tuile .nom { font-weight: 600; font-size: .95rem; line-height: 1.25;
+  overflow-wrap: anywhere; }
+.tuile .tags { margin-top: auto; padding-top: .2rem; }
+.tuile .etiquette { font-size: .7rem; padding: .05rem .4rem; }
+.etiquette.majeure { border-color: var(--marine); font-weight: 600; }
+
+/* La carte des cases : une grille qui se replie, jamais un tableau. */
+.cases { display: grid; gap: .75rem; margin: 1.5rem 0 0;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.case {
+  display: block; background: #fff; border: 1px solid var(--gris);
+  border-radius: 6px; padding: .9rem 1rem; text-decoration: none;
+  color: var(--marine);
+}
+.case:hover { border-color: var(--orange); }
+.case .rayon { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; }
+.case .finalite { font-size: .8rem; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--sarcelle); }
+.case .n { float: right; font-size: 1.35rem; font-family: var(--serif); }
+.case .def { display: block; font-size: .88rem; color: #44536b;
+  margin-top: .3rem; }
+.case .detail { display: block; font-size: .8rem; color: #6a7589;
+  margin-top: .5rem; padding-top: .45rem;
+  border-top: 1px dotted var(--gris); }
+/* Les entrées de planche portent une définition entière : deux colonnes au
+   large plutôt que quatre, sinon la définition se hache. */
+.cases { grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); }
+.case.vide { opacity: .45; }
+.case.vide:hover { border-color: var(--gris); }
+
+/* Les acteurs en cartes : une liste d'acteurs ne tient pas dans un tableau. */
+.cartes { display: grid; gap: .75rem; margin-top: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.carte { background: #fff; border: 1px solid var(--gris); border-radius: 6px;
+  padding: .85rem 1rem; }
+.carte a { font-weight: 600; text-decoration: none; }
+.carte p { font-size: .88rem; margin: .35rem 0 0; color: #44536b; }
+.carte .etiquettes { margin-top: .5rem; }
+
+.etiquette {
+  display: inline-block; font-size: .75rem; padding: .1rem .5rem;
+  border: 1px solid var(--gris); border-radius: 999px;
+  margin: 0 .25rem .25rem 0; background: var(--sable);
+}
+.etiquette.privee { border-style: dashed; color: #7b6a5a; }
+.etiquette.proposee::after { content: " ?"; color: var(--orange); }
+
+/* Texte suivi. Une page qui se lit n'a pas l'aération d'une page à
+   graphiques : les titres s'approchent de leur paragraphe, et l'interligne
+   compte plus que les blancs entre blocs. */
+.texte { max-width: 40rem; }
+.texte h1 { margin-bottom: .9rem; }
+/* Trois rangs à distinguer, et un quatrième qui n'est pas un titre : les
+   accroches en gras qui ouvrent un paragraphe (« Une offre silver. »). À
+   1 rem en graisse 600, elles pesaient plus lourd que le H3 qui les domine.
+   Le filet orange signe la coupure majeure, la taille et la serif font le
+   reste — l'accroche reste en sans, au corps du texte. */
+.texte h2, h2.coupure {
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 1.95rem);
+  margin: 2.75rem 0 .6rem; padding-top: .9rem;
+  border-top: 2px solid var(--orange);
+}
+.texte h2:first-of-type, h2.coupure:first-of-type { margin-top: 2.25rem; }
+.texte h3 { font-size: 1.32rem; margin: 2rem 0 .35rem; color: var(--marine); }
+.texte p { margin: 0 0 1.05rem; max-width: none; }
+.texte h1 + p { font-size: 1.1rem; line-height: 1.55; }
+.texte h2 + p, .texte h3 + p { margin-top: 0; }
+.texte strong { font-weight: 600; }
+.texte ul { margin: 0 0 1.05rem; padding-left: 1.1rem; }
+.texte li { margin-bottom: .3rem; }
+.texte hr { border: 0; border-top: 1px solid var(--gris);
+  margin: 2.75rem 0 1.1rem; }
+.texte hr + p { color: #6a7589; font-size: .9rem; }
+
+/* Un lexique est une suite de définitions, pas une fiche d'identité : le
+   terme porte, la définition suit, et la ligne ne se cherche pas. Même
+   hiérarchie que la page de méthode — un rang de visibilité est une coupure
+   majeure, une famille un intertitre. */
+h2 + .intro { margin-top: .2rem; }
+.intro { color: #44536b; max-width: 40rem; }
+.famille {
+  border-left: 2px solid var(--gris); padding: .1rem 0 .1rem 1.1rem;
+  margin: 1.75rem 0 0; max-width: 44rem;
+}
+.famille h3 { font-size: 1.32rem; margin: 0 0 .15rem; }
+.famille .question { color: #6a7589; font-size: .95rem; margin: 0; }
+.definitions { margin: .7rem 0 0; }
+.definitions dt { font-weight: 600; margin-top: .65rem; }
+.definitions dd { margin: 0; color: #44536b; }
+.famille .note {
+  font-size: .85rem; color: #6a7589; margin: .9rem 0 0;
+  padding-top: .6rem; border-top: 1px dotted var(--gris);
+}
+
+figure { margin: 1rem 0 0; }
+figure svg, figure img { display: block; width: 100%; height: auto; }
+figure img { border: 1px solid var(--gris); border-radius: 6px; }
+figcaption { font-size: .85rem; color: #44536b; margin-top: .35rem; }
+
+.fiche dl { display: grid; grid-template-columns: max-content 1fr;
+  gap: .3rem 1.25rem; margin: 1.25rem 0 0; font-size: .92rem; }
+.fiche dt { color: #6a7589; }
+/* Une adresse longue ne doit pas pousser la page au-delà de l'écran. */
+.fiche dd { margin: 0; overflow-wrap: anywhere; }
+.fiche img { max-width: 9rem; max-height: 5rem; }
+
+.pied { border-top: 1px solid var(--gris); margin-top: 3.5rem;
+  padding-top: 1rem; font-size: .85rem; color: #6a7589; }
+
+@media (max-width: 30rem) {
+  .fiche dl { grid-template-columns: 1fr; gap: 0 0; }
+  .fiche dt { margin-top: .6rem; }
+}
