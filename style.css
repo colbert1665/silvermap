@@ -183,17 +183,42 @@ figure svg, figure img { display: block; width: 100%; height: auto; }
 figure img { border: 1px solid var(--gris); border-radius: 6px; }
 figcaption { font-size: .85rem; color: #44536b; margin-top: .35rem; }
 
-.fiche dl { display: grid; grid-template-columns: max-content 1fr;
+/* La carte d'identité, en tête de fiche. Les sélecteurs visent l'enfant direct
+   et non `.fiche dl` : la qualification qui suit porte ses propres listes, et
+   une grille à deux colonnes y collerait la définition contre la pastille. */
+.fiche > dl { display: grid; grid-template-columns: max-content 1fr;
   gap: .3rem 1.25rem; margin: 1.25rem 0 0; font-size: .92rem; }
-.fiche dt { color: #6a7589; }
+.fiche > dl > dt { color: #6a7589; }
 /* Une adresse longue ne doit pas pousser la page au-delà de l'écran. */
-.fiche dd { margin: 0; overflow-wrap: anywhere; }
+.fiche > dl > dd { margin: 0; overflow-wrap: anywhere; }
 .fiche img { max-width: 9rem; max-height: 5rem; }
+
+/* La qualification d'une fiche : un intertitre par famille, la valeur en
+   pastille et sa définition dessous. L'intertitre se lit comme une légende —
+   petite capitale grise, en sans — et non comme un titre de chapitre : il y en
+   a jusqu'à huit par fiche, et aucun ne doit peser plus que le nom de
+   l'entreprise. Le filet les sépare sans les encadrer. */
+.qualif { margin: 1rem 0 0; max-width: 44rem; }
+.qualif .trait { margin-top: 1.1rem; padding-top: .85rem;
+  border-top: 1px solid var(--gris); }
+.qualif h3 {
+  font-family: var(--sans); font-size: .76rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em; color: #6a7589;
+  margin: 0 0 .5rem;
+}
+.qualif dl { margin: 0; }
+/* « Qui utilise l'offre » est la seule famille publique à porter plusieurs
+   valeurs : elle aligne un couple pastille-définition par valeur, et non deux
+   pastilles suivies de deux définitions — le lecteur ne doit pas réapparier. */
+.qualif dt { margin: 0; }
+.qualif dd { margin: .1rem 0 .7rem; color: #44536b; font-size: .93rem;
+  max-width: 40rem; }
+.qualif dd:last-of-type { margin-bottom: 0; }
 
 .pied { border-top: 1px solid var(--gris); margin-top: 3.5rem;
   padding-top: 1rem; font-size: .85rem; color: #6a7589; }
 
 @media (max-width: 30rem) {
-  .fiche dl { grid-template-columns: 1fr; gap: 0 0; }
-  .fiche dt { margin-top: .6rem; }
+  .fiche > dl { grid-template-columns: 1fr; gap: 0 0; }
+  .fiche > dl > dt { margin-top: .6rem; }
 }
