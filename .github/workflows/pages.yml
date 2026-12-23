@@ -1,22 +1,51 @@
+# Déploiement du site sur GitHub Pages.
+#
+# Deux jobs et non un, depuis le 23 décembre 2026. Le workflow d'origine
+# empaquetait et déployait dans le même job, et ça a échoué deux fois de suite :
+#
+#   - l'artefact a été finalisé à 06:36:05,026 et le déploiement l'a cherché à
+#     06:36:05,577. Cinq cents millisecondes, et l'API ne l'avait pas encore
+#     indexé : « No artifacts named github-pages were found » ;
+#   - relancer le job a rejoué l'empaquetage avec lui, d'où deux artefacts du
+#     même nom dans le même run : « Multiple artifacts named github-pages ».
+#     Un job unique ne peut donc pas se relancer.
+#
+# Scindé, `deploy` attend que `build` soit terminé — la dépendance ajoute la
+# latence qui manquait — et se relance seul sans toucher à l'artefact.
 name: Deploy to GitHub Pages
+
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
+# Un déploiement à la fois, et on ne coupe pas celui qui est en cours : une
+# publication interrompue laisserait le site à moitié remplacé.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: '.'
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
