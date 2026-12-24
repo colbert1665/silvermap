@@ -216,7 +216,13 @@ figcaption { font-size: .85rem; color: #44536b; margin-top: .35rem; }
 .qualif dd:last-of-type { margin-bottom: 0; }
 
 .pied { border-top: 1px solid var(--gris); margin-top: 3.5rem;
-  padding-top: 1rem; font-size: .85rem; color: #6a7589; }
+  padding-top: 1rem; font-size: .85rem; color: #6a7589; line-height: 1.9; }
+/* Le pied porte les liens obligatoires, qui ne doivent pas concurrencer le
+   contenu : même couleur que la mention de date, soulignés pour rester des
+   liens, et sarcelle seulement au survol. */
+.pied a { color: inherit; text-decoration: underline;
+  text-underline-offset: .18em; }
+.pied a:hover { color: var(--orange); }
 
 @media (max-width: 30rem) {
   .fiche > dl { grid-template-columns: 1fr; gap: 0 0; }

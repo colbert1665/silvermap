@@ -3,7 +3,7 @@
 Un panorama des offres françaises de la silver économie, rangées par ce
 qu'elles touchent et par ce qu'elles cherchent à produire.
 
-Le site se lit à **[colbert1665.github.io/silvermap](https://colbert1665.github.io/silvermap/)**.
+Le site se lit à **[silvermap.fr](https://silvermap.fr/)**.
 
 ## Ce que ce dépôt contient
 
